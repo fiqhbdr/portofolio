@@ -9,10 +9,12 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
   }
 
   body {
     @apply bg-bg text-ink font-body antialiased;
+    overflow-x: clip;
     font-feature-settings: "ss01" on, "cv01" on;
   }
 

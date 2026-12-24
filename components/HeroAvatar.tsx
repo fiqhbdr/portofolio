@@ -37,7 +37,7 @@ export default function HeroAvatar() {
         onFocus={requestPhoto}
         aria-pressed={showPhoto}
         aria-label="Show my GitHub photo"
-        className="peer relative block h-32 w-32 overflow-hidden rounded-full border border-line bg-surface shadow-avatar transition duration-250 hover:border-accent/40 hover:shadow-avatar-hover focus-visible:rounded-full lg:h-44 lg:w-44"
+        className="peer relative block h-32 w-32 overflow-hidden rounded-full border border-line bg-surface shadow-avatar transition duration-250 hover:border-accent/40 hover:shadow-avatar-hover focus-visible:rounded-full lg:h-56 lg:w-56"
       >
         {/*
           The logo is the hero image on phones, so it is preloaded rather than
@@ -48,7 +48,7 @@ export default function HeroAvatar() {
           alt=""
           fill
           priority
-          sizes="176px"
+          sizes="224px"
           className={`object-cover transition-opacity duration-250 ${
             logoVisible ? "opacity-100" : "opacity-0"
           }`}

@@ -9,8 +9,8 @@ const MIN_DELTA = 4;
 // Hover underline that grows from the left, carried over from the v2 navbar.
 // Only the hover is taken from v2. The rest of the bar keeps its current look.
 const NAV_LINK =
-  "relative transition-colors duration-250 hover:text-ink " +
-  "after:absolute after:-bottom-0.5 after:left-0 after:h-0.5 after:w-0 " +
+  "relative -my-2 py-2 transition-colors duration-250 hover:text-ink " +
+  "after:absolute after:bottom-1 after:left-0 after:h-0.5 after:w-0 " +
   "after:rounded-full after:bg-accent after:transition-all after:duration-250 " +
   "hover:after:w-full";
 
@@ -74,10 +74,8 @@ export default function Navbar() {
   return (
     <header
       onFocus={() => setHidden(false)}
-      className={`sticky top-0 z-50 mt-4 bg-bg/80 backdrop-blur transition-[transform,opacity,filter] duration-300 ease-out motion-reduce:transition-none ${
-        hidden
-          ? "pointer-events-none -translate-y-2 opacity-0 blur-[8px]"
-          : "translate-y-0 opacity-100 blur-0"
+      className={`sticky top-0 z-50 mt-4 bg-bg transition-transform duration-300 ease-out motion-reduce:transition-none ${
+        hidden ? "pointer-events-none -translate-y-24" : "translate-y-0"
       }`}
     >
       <div className="content-wrap flex h-20 items-center justify-between">
@@ -100,20 +98,26 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <nav className="flex items-center gap-4 sm:gap-6 text-[13px] text-muted">
-          <Link href="#about" className={NAV_LINK}>
+        <nav className="flex items-center gap-3 text-[12px] text-muted sm:gap-6 sm:text-[13px]">
+          <a href="#about" className={NAV_LINK}>
             About
-          </Link>
-          <Link href="#work" className={NAV_LINK}>
+          </a>
+          <a href="#work" className={NAV_LINK}>
             Work
-          </Link>
+          </a>
+          <a href="#contact" className={NAV_LINK}>
+            Contact
+          </a>
           <a
             href="https://github.com/fiqihbadrian"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="GitHub"
             className={`flex items-center gap-1 ${NAV_LINK}`}
           >
-            GitHub <span aria-hidden>↗</span>
+            <span className="sm:hidden">Git</span>
+            <span className="hidden sm:inline">GitHub</span>
+            <span aria-hidden>↗</span>
           </a>
         </nav>
       </div>

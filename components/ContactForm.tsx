@@ -24,7 +24,7 @@ const HCAPTCHA_SITEKEY = "50b2fe65-b00b-4b9e-ad62-3ba471098be2";
 
 const LABEL = "mb-2 block text-[13px] font-medium text-muted";
 const FIELD =
-  "w-full rounded-[10px] border border-line bg-surface px-4 py-3 text-[15px] text-ink transition-colors duration-250 placeholder:text-muted/80 focus:border-accent";
+  "w-full rounded-lg border border-line bg-bg px-4 py-3 text-[16px] text-ink md:text-[15px] transition-colors duration-250 placeholder:text-muted/80 focus:border-accent";
 
 // hCaptcha ships two checkbox shapes and neither is free-form: the default is a
 // 302x76 strip, compact is a 158x138 block. The strip is the nicer shape for a
@@ -168,7 +168,7 @@ export default function ContactForm() {
     <form
       onSubmit={onSubmit}
       onFocusCapture={() => setArmed(true)}
-      className="rounded-lg border border-line p-6 md:p-8"
+      className="rounded-xl border border-line bg-surface p-6 md:p-8"
     >
       <div className="grid gap-5 md:grid-cols-2">
         <div>
@@ -271,7 +271,9 @@ export default function ContactForm() {
           className="inline-flex items-center gap-2 rounded-[10px] bg-accent px-5 py-3 text-[14px] font-medium text-bg transition-colors duration-250 hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
         >
           {sending ? "Sending" : "Send message"}
-          <span aria-hidden>→</span>
+          <span aria-hidden className="inline-block animate-arrow-x">
+            →
+          </span>
         </button>
 
         {/* Present before anything writes to it, so screen readers announce the

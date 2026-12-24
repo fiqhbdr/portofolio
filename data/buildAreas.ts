@@ -20,7 +20,7 @@ export const buildAreas: BuildArea[] = [
     title: "Web applications",
     label: "Web",
     summary:
-      "Browser apps with their own logic: quizzes generated from a lecture PDF, real-time chat, and graded coding practice.",
+      "Browser apps with their own logic — interactive tools, real-time features, and AI-powered workflows.",
     projects: ["soalin-quiz", "azxchat", "live-coding-lab"],
   },
   {
@@ -28,7 +28,7 @@ export const buildAreas: BuildArea[] = [
     title: "Mobile apps",
     label: "Apps",
     summary:
-      "Flutter apps for Android and iOS, starting with an interactive 3D Rubik's cube.",
+      "Cross-platform mobile apps for Android and iOS, from interactive UI to state-heavy tools.",
     projects: ["flutter-rubik3d"],
   },
   {
@@ -36,7 +36,7 @@ export const buildAreas: BuildArea[] = [
     title: "Desktop and plugin tools",
     label: "Tools",
     summary:
-      "Software that runs on the machine: a native macOS Markdown viewer and an After Effects panel.",
+      "Software that runs on the machine — desktop apps, editor plugins, and automation scripts.",
     projects: ["markdown-viewer", "fast-bian"],
   },
   {
@@ -44,7 +44,7 @@ export const buildAreas: BuildArea[] = [
     title: "Experiments",
     label: "Experiments",
     summary:
-      "Smaller builds to test one idea: heuristic AI-text detection and a Pygame game.",
+      "Smaller builds to test one idea — AI experiments, data tooling, and prototypes.",
     projects: ["ai-content-forensics", "python-game-loncat"],
   },
 ];

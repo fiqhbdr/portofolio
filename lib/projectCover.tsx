@@ -1,4 +1,5 @@
 import type { Project } from "@/data/projects";
+import { buildAreas } from "@/data/buildAreas";
 
 export const COVER_SIZE = { width: 1200, height: 630 };
 
@@ -9,12 +10,27 @@ const MUTED = "#9BA3AE";
 const LINE = "#292E35";
 const ACCENT = "#A8D8FF";
 
+// One accent per build area, so the covers read as a varied set instead of
+// eight recolours of the same card.
+const AREA_ACCENT: Record<string, string> = {
+  web: "#6ab7ff",
+  apps: "#5ee2a0",
+  tools: "#ffb457",
+  experiments: "#c792ff",
+};
+
+function accentFor(slug: string): string {
+  const area = buildAreas.find((a) => a.projects.includes(slug));
+  return (area && AREA_ACCENT[area.slug]) ?? ACCENT;
+}
+
 /**
  * One cover design for every project, so the list reads as a set instead of a
  * mix of screenshots. A project can still opt out with its own `cover` path.
  */
 export function ProjectCoverArt({ project }: { project: Project }) {
   const stack = project.stack.slice(0, 4);
+  const accent = accentFor(project.slug);
 
   return (
     <div
@@ -46,14 +62,14 @@ export function ProjectCoverArt({ project }: { project: Project }) {
             fontWeight: 800,
             fontSize: 28,
             letterSpacing: 2,
-            color: ACCENT,
+            color: accent,
           }}
         >
           {project.number}
         </div>
 
         {project.featured ? (
-          <span style={{ fontSize: 22, color: ACCENT }}>Featured</span>
+          <span style={{ fontSize: 22, color: accent }}>Featured</span>
         ) : null}
       </div>
 
@@ -70,6 +86,17 @@ export function ProjectCoverArt({ project }: { project: Project }) {
         >
           {project.name}
         </span>
+
+        <span
+          style={{
+            marginTop: 10,
+            width: 96,
+            height: 8,
+            borderRadius: 9999,
+            backgroundColor: accent,
+            display: "flex",
+          }}
+        />
 
         <span
           style={{

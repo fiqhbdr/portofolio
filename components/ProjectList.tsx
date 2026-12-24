@@ -1,30 +1,28 @@
 import { projects } from "@/data/projects";
 import ProjectFilter from "./ProjectFilter";
 import Reveal from "./Reveal";
+import SectionHeading from "./SectionHeading";
+import Icon from "./Icons";
 
 export default function ProjectList() {
   return (
-    <section id="work" className="content-wrap py-20 md:py-28">
+    <section id="work" className="content-wrap py-16 md:py-36">
       <Reveal>
-        {/* flex-wrap because at 320px this heading plus the link is wider than
-            the content column, so the link drops to its own line. */}
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-          <h2 className="text-[13px] font-medium tracking-wide text-muted">
-            My open source projects
-          </h2>
-
-          {/* The repositories tab rather than the profile, since the profile
-              only shows pinned repos while this list is a selection. */}
-          <a
-            href="https://github.com/fiqihbadrian?tab=repositories"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex shrink-0 items-center gap-1 text-[13px] text-muted transition-colors duration-250 hover:text-ink hover:underline"
-          >
-            See all on GitHub
-            <span aria-hidden>↗</span>
-          </a>
-        </div>
+        <SectionHeading
+          action={
+            <a
+              href="https://github.com/fiqihbadrian?tab=repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex shrink-0 items-center gap-1 text-[14px] text-accent transition-colors duration-200 hover:text-accent-hover"
+            >
+              <Icon name="github" className="h-[15px] w-[15px]" /> See all on GitHub
+            </a>
+          }
+          icon="projects"
+        >
+          Projects
+        </SectionHeading>
       </Reveal>
 
       <ProjectFilter projects={projects} />
